@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load custom_filters %} 
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="d-flex align-items-start">
+                {% if book.book_img %}
+                    <img src="{{ book.book_img.url }}" class="img-thumbnail me-4" alt="Cover for {{ book.title }}" style="width: 150px; height: 200px; object-fit: cover;">
+                {% endif %}
+                <div>
+                    <h2 class="mb-3">{{ book.title }}</h2>
+                    <h4 class="text-muted">by {{ book.author }}</h4>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <p><strong>Genre:</strong> {{ book.genre }}</p>
+            <p><strong>Total Pages:</strong> {{ book.total_pages }}</p>
+            <p><strong>ISBN:</strong> {{ book.isbn|default:"N/A" }}</p>
+            
+            <hr>    
+
+            <!-- <a href="{% url 'book_delete' book.pk %}" class="btn btn-sm btn-outline-danger">Delete Book</a> -->
+            <form action="{% url 'book_delete' book.pk %}" method="post" style="display:inline;">{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this book?');">Delete Book</button></form>
+
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    Your Reading Progress
+                </div>
+                <div class="card-body">
+                    {% if record %}
+                        <p class="lead">Status: <strong>{{ record.get_status_display }}</strong></p>
+                        {% if record.status != 'FINISHED' %}
+                            <p>Current Page: <strong>{{ record.current_page }} / {{ book.total_pages }}</strong></p>
+                            
+                            <div class="progress mb-3">
+                                {% with progress_percent=record.current_page|div:book.total_pages|mul:100 %}
+                                <!-- <div class="progress-bar" role="progressbar" style="width: {{ progress_percent }}%;" aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100"> -->
+                                <div class="progress-bar" role="progressbar" style="width: 0%;" data-progress="{{ progress_percent|default:0|floatformat:0 }}" aria-valuenow="{{ progress_percent|default:0|floatformat:0 }}" aria-valuemin="0" aria-valuemax="100">
+                                    {{ progress_percent|floatformat:0 }}%
+                                </div>
+                                {% endwith %}
+                            </div>
+                            
+                        {% else %}
+                            <p class="text-success">Finished on: {{ record.finish_date }}</p>
+                            <p>Your Rating: <strong>{{ record.rating }}/5</strong></p>
+                            <p class="text-muted small">Review: {{ record.review|default:"No review left." }}</p>   
+                        {% endif %}
+                        
+                        <a href="{% url 'update_record' book.pk %}" class="btn btn-sm btn-warning mt-2">Update Progress</a>
+
+                    {% else %}
+                        <p class="text-info">You haven't started tracking this book yet.</p>
+                        <a href="{% url 'update_record' book.pk %}" class="btn btn-success mt-2">Start Tracking Now</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

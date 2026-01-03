@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">📋 {{ user.username }}'s Reading Dashboard</h2>
+    
+    <div class="mb-3">
+        <a href="{% url 'my_library' %}" class="btn {% if not request.GET.status %}btn-primary{% else %}btn-outline-primary{% endif %} btn-sm">All Records</a>
+        <a href="{% url 'my_library' %}?status=READING" class="btn {% if request.GET.status == 'READING' %}btn-warning{% else %}btn-outline-warning{% endif %} btn-sm">Currently Reading</a>
+        <a href="{% url 'my_library' %}?status=TO_READ" class="btn {% if request.GET.status == 'TO_READ' %}btn-info{% else %}btn-outline-info{% endif %} btn-sm">To Read</a>
+        <a href="{% url 'my_library' %}?status=FINISHED" class="btn {% if request.GET.status == 'FINISHED' %}btn-success{% else %}btn-outline-success{% endif %} btn-sm">Finished</a>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Action</th>
+            </tr>
+        </thead>    
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td><a href="{% url 'book_detail' record.book.pk %}">{{ record.book.title }}</a></td>
+                <td>{{ record.book.author }}</td>
+                <td><span class="badge bg-secondary">{{ record.get_status_display }}</span></td>
+                <td>
+                    {% if record.status == 'FINISHED' %}
+                        Finished!
+                    {% else %}
+                        Page {{ record.current_page }} / {{ record.book.total_pages }}
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'update_record' record.book.pk %}" class="btn btn-sm btn-outline-primary">Update</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center text-muted">No records matching your criteria. Start tracking a book!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock content %}

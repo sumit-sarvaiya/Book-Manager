@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">👤 User Profile: {{ user.username }}</h2>
+
+    <div class="card p-4">
+        <div class="row">
+            <div class="col-md-3 text-center">
+                {% if user.profile_picture %}
+                    <img src="{{ user.profile_picture.url }}" class="img-fluid rounded-circle mb-3 border" alt="Profile Picture" style="width: 150px; height: 150px; object-fit: cover;">
+                {% else %}
+                    <div class="bg-light d-inline-block rounded-circle mb-3 border text-secondary" style="width: 150px; height: 150px; line-height: 150px; font-size: 40px;">
+                        {{ user.username|slice:":1"|upper }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-md-9">
+                <h3 class="mb-3">{{ user.first_name }} {{ user.last_name }}</h3>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Favorite Genre:</strong> {{ user.favorite_genre|default:"Not set yet" }}</p>
+
+                <h5>About Me:</h5>
+                <p class="text-muted">{{ user.bio|default:"No bio set. Click edit to add one!" }}</p>
+            </div>
+        </div>
+
+        <a href="{% url 'profile_edit_view' %}" class="btn btn-outline-primary mt-4">Edit Profile</a>
+    </div>
+
+{% endblock content %}

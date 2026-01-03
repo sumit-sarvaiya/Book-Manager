@@ -1,0 +1,21 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database (You don't want to upload your local data)
+db.sqlite3
+
+# Media (User-uploaded profile pictures)
+media/
+
+# Environment variables / Secrets
+.env
+
+# VS Code or IDE settings
+.vscode/
+.idea/

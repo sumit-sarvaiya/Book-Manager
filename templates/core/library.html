@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}My Library{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">📚 Book Database</h2>
+    <a href="{% url 'add_book_view' %}" class="btn btn-success mb-3">Add New Book to Database</a>
+    
+    <div class="row">
+        {% for book in books %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if book.book_img %}
+                        <img src="{{ book.book_img.url }}" class="card-img-top" alt="Cover for {{ book.title }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ book.title }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">by {{ book.author }}</h6>
+                        <p class="card-text">
+                            <strong>Genre:</strong> {{ book.genre|default:"N/A" }}<br>
+                            <strong>Pages:</strong> {{ book.total_pages }}
+                        </p>
+                        <a href="{% url 'book_detail' book.pk %}" class="btn btn-sm btn-primary">View Details & Track</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">No books found in the database. Add one to get started!</div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock content %}
