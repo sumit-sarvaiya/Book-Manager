@@ -16,4 +16,9 @@ urlpatterns = [
 
     path('inbox/', inbox_view, name="inbox"),
     path('send-request/<str:username>/', send_friend_request, name='send_friend_request'),
+
+    path('inbox/accept/<int:request_id>/', accept_friend_request, name='accept_request'),
+    path('inbox/decline/<int:request_id>/', decline_friend_request, name='decline_request'),
+
+    path('friends/remove/<str:username>/', remove_friend, name='remove_friend'),
 ]

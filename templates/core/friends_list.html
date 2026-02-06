@@ -2,33 +2,63 @@
 
 {% block content %}
 <div class="container mt-5">
-    <div class="d-flex justify-content-end mb-4">
-        <a href="{% url 'inbox' %}" class="btn btn-outline-dark position-relative shadow-sm">
-            <i class="bi bi-mailbox2" style="font-size: 1.5rem;"></i>
-            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                {{ user.received_requests.count }}
-            </span>
-            <span class="ms-2 fw-bold">Inbox</span>
-        </a>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">My Friends</h2>
+        
+        <div class="d-flex gap-2">
+            <a href="{% url 'friends_search' %}" class="btn btn-primary shadow-sm">
+                <i class="bi bi-person-plus-fill me-1"></i> Find Friends
+            </a>
+
+            <a href="{% url 'inbox' %}" class="btn btn-outline-dark position-relative shadow-sm">
+                <i class="bi bi-mailbox2"></i>
+                {% if user.received_requests.count > 0 %}
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        {{ user.received_requests.count }}
+                    </span>
+                {% endif %}
+            </a>
+        </div>
     </div>
 
-    <div class="row justify-content-center">
-        <div class="col-md-8 text-center">
-            {% if friends %}
-                <h2 class="mb-4 text-start border-bottom pb-2">My Friends</h2>
-                {% else %}
-                <div class="py-5 bg-light rounded-4 shadow-sm border">
-                    <div class="mb-4">
-                        <i class="bi bi-people text-muted" style="font-size: 5rem;"></i>
+    <hr class="mb-5">
+
+    <div class="row">
+        {% if friends %}
+            {% for friend in friends %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm p-3 h-100">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 50px; height: 50px;">
+                                {{ friend.username|slice:":1"|upper }}
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">{{ friend.username }}</h6>
+                                <a href="{% url 'friend_profile' friend.username %}" class="small text-decoration-none">View Library</a>
+                            </div>
+                        </div>
+                        
+                        <a href="{% url 'remove_friend' friend.username %}" 
+                           class="btn btn-sm btn-link text-danger p-0" 
+                           onclick="return confirm('Remove {{ friend.username }}?');"
+                           title="Remove Friend">
+                            <i class="bi bi-x-circle" style="font-size: 1.2rem;"></i>
+                        </a>
                     </div>
-                    <h2 class="fw-bold">You have no friends yet</h2>
-                    <p class="text-muted mb-4 px-5">Reading is better with company! Find other readers to see what they are currently tracking.</p>
-                    <a href="{% url 'friends_search' %}" class="btn btn-primary btn-lg px-5 shadow-sm rounded-pill">
-                        Make Friends
-                    </a>
                 </div>
-            {% endif %}
-        </div>
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="mb-3">
+                    <i class="bi bi-people text-muted" style="font-size: 4rem;"></i>
+                </div>
+                <h4 class="text-muted">You haven't added any friends yet.</h4>
+                <p>Click the <strong>Find Friends</strong> button above to start connecting!</p>
+            </div>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

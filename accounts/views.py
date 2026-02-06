@@ -56,3 +56,27 @@ def send_friend_request(request, username):
     to_user = get_object_or_404(CustomUser, username=username)
     FriendRequest.objects.get_or_create(from_user=request.user, to_user=to_user)
     return redirect('friends_search')
+
+@login_required
+def accept_friend_request(request, request_id):
+    friend_request = get_object_or_404(FriendRequest, id=request_id, to_user=request.user)
+
+    request.user.friends.add(friend_request.from_user)
+    
+    friend_request.delete()
+
+    return redirect('inbox')
+
+
+@login_required
+def decline_friend_request(request, request_id):
+    friend_request = get_object_or_404(FriendRequest, id=request_id, to_user=request.user)
+    friend_request.delete()
+
+    return redirect('inbox')    
+
+@login_required
+def remove_friend(request, username):
+    friend_to_remove = get_object_or_404(CustomUser, username=username)
+    request.user.friends.remove(friend_to_remove)
+    return redirect('friends_list_view')

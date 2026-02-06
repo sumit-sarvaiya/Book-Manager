@@ -97,7 +97,8 @@ def update_reading_record(request, pk):
 # --- 7. FRIENDS LIST (Placeholder) ---
 @login_required
 def friends_list_view(request):
-    return render(request, 'core/friends_list.html')
+    user_friends = request.user.friends.all()
+    return render(request, 'core/friends_list.html', {'friends': user_friends})
 
 def friends_search_view(request):
     query = request.GET.get('q')

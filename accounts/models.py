@@ -5,6 +5,8 @@ from django.conf import settings
 # Create your models here.
 
 class CustomUser(AbstractUser):
+
+    friends = models.ManyToManyField("self", symmetrical=True, blank=True)
     
     bio = models.TextField(
         max_length=500,

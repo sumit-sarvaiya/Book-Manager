@@ -3,14 +3,15 @@
 {% block content %}
 <div class="container mt-4">
     <h2 class="fw-bold mb-4">📬 Friend Requests</h2>
-    
+
     <div class="row justify-content-center">
         <div class="col-md-8">
             {% for req in requests %}
             <div class="card shadow-sm border-0 mb-3 p-3">
-                <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center justify-content-between p-3 border-bottom">
                     <div class="d-flex align-items-center">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 50px; height: 50px;">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold me-3"
+                            style="width: 45px; height: 45px;">
                             {{ req.from_user.username|slice:":1"|upper }}
                         </div>
                         <div>
@@ -18,9 +19,12 @@
                             <small class="text-muted">Sent you a request</small>
                         </div>
                     </div>
+
                     <div>
-                        <button class="btn btn-success btn-sm px-3">Accept</button>
-                        <button class="btn btn-outline-danger btn-sm">Decline</button>
+                        <a href="{% url 'accept_request' req.id %}"
+                            class="btn btn-success btn-sm px-3 rounded-pill">Accept</a>
+                        <a href="{% url 'decline_request' req.id %}"
+                            class="btn btn-outline-danger btn-sm rounded-pill">Decline</a>
                     </div>
                 </div>
             </div>
